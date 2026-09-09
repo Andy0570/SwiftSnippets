@@ -31,7 +31,11 @@ class AttributedStringViewController: UIViewController {
     @IBOutlet private var fifthLabel: UILabel!
     @IBOutlet private var sixLabel: UILabel!
     @IBOutlet weak var sevenLabel: UILabel!
-
+    
+    
+    @IBOutlet weak var leftLabel: UILabel!
+    @IBOutlet weak var rightLabel: UILabel!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -45,6 +49,9 @@ class AttributedStringViewController: UIViewController {
 
         // 基于 Swift 的 AttributedString 创建样式化文本
         setSixLabel()
+        
+        setupLeftTitleLabel()
+        setupRightTitleLabel()
     }
 
     // 颜色
@@ -146,5 +153,60 @@ class AttributedStringViewController: UIViewController {
         attributedText.apply(color: UIColor.systemBlue, onRange: NSRange(subContentRange, in: content))
 
         return attributedText
+    }
+    
+    /**
+     NSAttributedString 语法
+     
+     // Objective-C 2.0 语法
+     NSString *string = [NSString stringWithFormat:@"Objective-C 2.0"];
+     NSMutableAttributedString *attributedString = [[NSMutableAttributedString alloc] initWithString:string];
+     UIFont *textFont = [UIFont systemFontOfSize:14.0f weight:UIFontWeightHeavy];
+     
+     NSDictionary *prefixAttributes = @{
+         NSForegroundColorAttributeName: [UIColor labelColor],
+         NSFontAttributeName: textFont
+     };
+     [attributedString setAttributes:prefixAttributes range:[string rangeOfString:@"Objective-C"]];
+     
+     NSDictionary *suffixAttributes = @{
+         NSForegroundColorAttributeName: [UIColor systemOrangeColor],
+         NSFontAttributeName: textFont
+     };
+     [attributedString setAttributes:suffixAttributes range:[string rangeOfString:@"2.0"]];
+     self.titleLabel.attributedText = attributedString;
+     */
+    private func setupLeftTitleLabel() {
+        let string = "Objective-C 2.0"
+        let attributedString = NSMutableAttributedString(string: string)
+        let textFont = UIFont.systemFont(ofSize: 20.0, weight: .heavy)
+        
+        let prefixAttributes: [NSAttributedString.Key: Any] = [
+            .foregroundColor: UIColor.label,
+            .font: textFont
+        ]
+        attributedString.setAttributes(prefixAttributes, range: (string as NSString).range(of: "Objective-C"))
+        
+        let suffixAttributes: [NSAttributedString.Key: Any] = [
+            .foregroundColor: UIColor.systemOrange,
+            .font: textFont
+        ]
+        attributedString.setAttributes(suffixAttributes, range: (string as NSString).range(of: "2.0"))
+        
+        leftLabel.attributedText = attributedString
+    }
+    
+    // AttributedString 语法
+    private func setupRightTitleLabel() {
+        var attributedString = AttributedString("Swift 6.0")
+        attributedString.font = UIFont.systemFont(ofSize: 20.0, weight: .heavy)
+        
+        let prefexStringRange = attributedString.range(of: "Swift")!
+        attributedString[prefexStringRange].foregroundColor = UIColor.label
+        
+        let themeRange = attributedString.range(of: "6.0")!
+        attributedString[themeRange].foregroundColor = UIColor.systemOrange
+        
+        rightLabel.attributedText = NSAttributedString(attributedString)
     }
 }
