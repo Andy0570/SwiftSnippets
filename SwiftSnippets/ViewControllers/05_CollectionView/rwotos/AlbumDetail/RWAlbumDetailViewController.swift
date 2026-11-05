@@ -100,7 +100,8 @@ extension RWAlbumDetailViewController {
 
         // First type: Full
         // 第一种布局类型，宽度维度 = 1.0（全宽），高度维度 = 2/3 宽
-        let fullPhotoItem = NSCollectionLayoutItem(layoutSize: NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .fractionalWidth(2 / 3)), supplementaryItems: [syncingBadge])
+        let fullPhotoItemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .fractionalWidth(2 / 3))
+        let fullPhotoItem = NSCollectionLayoutItem(layoutSize: fullPhotoItemSize, supplementaryItems: [syncingBadge])
         fullPhotoItem.contentInsets = NSDirectionalEdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2)
 
         /**
@@ -109,12 +110,14 @@ extension RWAlbumDetailViewController {
          |   main(2/3)   |  small |
          |               |  small |
          */
-        // main item 的尺寸，组的全高、宽度是高度的 2/3
-        let mainItem = NSCollectionLayoutItem(layoutSize: NSCollectionLayoutSize(widthDimension: .fractionalWidth(2 / 3), heightDimension: .fractionalHeight(1.0)))
+        // main item 的尺寸，组的全高、宽度是屏幕宽度的 2/3
+        let mainItemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(2 / 3), heightDimension: .fractionalHeight(1.0))
+        let mainItem = NSCollectionLayoutItem(layoutSize: mainItemSize)
         mainItem.contentInsets = NSDirectionalEdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2)
 
         // 较小的 items 是一个垂直布局的 Group
-        let paitItem = NSCollectionLayoutItem(layoutSize: NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .fractionalHeight(0.5)))
+        let paitItemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .fractionalHeight(0.5))
+        let paitItem = NSCollectionLayoutItem(layoutSize: paitItemSize)
         paitItem.contentInsets = NSDirectionalEdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2)
 
         let trailingGroup = NSCollectionLayoutGroup.vertical(layoutSize: NSCollectionLayoutSize(widthDimension: .fractionalWidth(1 / 3), heightDimension: .fractionalHeight(1.0)), subitem: paitItem, count: 2)
@@ -124,9 +127,11 @@ extension RWAlbumDetailViewController {
 
         // Third type: Triplet（三等分）
         // 第三组包含三个横向布局的照片
-        let tripletItem = NSCollectionLayoutItem(layoutSize: NSCollectionLayoutSize(widthDimension: .fractionalWidth(1 / 3), heightDimension: .fractionalHeight(1.0)))
+        let tripletItemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1 / 3), heightDimension: .fractionalHeight(1.0))
+        let tripletItem = NSCollectionLayoutItem(layoutSize: tripletItemSize)
         tripletItem.contentInsets = NSDirectionalEdgeInsets(top: 2, leading: 2, bottom: 2, trailing: 2)
 
+        // 2/3 * 1/3 = 2/9 宽
         let tripletGroup = NSCollectionLayoutGroup.horizontal(layoutSize: NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .fractionalWidth(2 / 9)), subitems: [tripletItem, tripletItem, tripletItem])
 
         // Fourth type: Reversed main with pair

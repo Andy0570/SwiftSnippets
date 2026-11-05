@@ -110,9 +110,9 @@ extension RWAlbumsViewController {
             let sectionLayoutKind = Section.allCases[sectinIndex]
             switch sectionLayoutKind {
                 case .featuredAlbums:
-                    return self.generateMyAlbumsLayout(isWide: isWideView)
+                    return self.generateFeaturedAlbumsLayout(isWide: isWideView)
                 case .sharedAlbums:
-                    return self.generateSharedlbumsLayout()
+                    return self.generateSharedAlbumsLayout()
                 case .myAlbums:
                     return self.generateMyAlbumsLayout(isWide: isWideView)
             }
@@ -120,6 +120,7 @@ extension RWAlbumsViewController {
         return layout
     }
 
+    // My Albums Layout
     private func generateMyAlbumsLayout(isWide: Bool) -> NSCollectionLayoutSection {
         // Item
         let itemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .fractionalHeight(1.0))
@@ -146,7 +147,7 @@ extension RWAlbumsViewController {
         return section
     }
 
-    // 精选专辑布局
+    // Featured Albums Layout
     private func generateFeaturedAlbumsLayout(isWide: Bool) -> NSCollectionLayoutSection {
         // Item
         let itemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .fractionalWidth(2 / 3))
@@ -179,8 +180,8 @@ extension RWAlbumsViewController {
         return section
     }
 
-    // 共享相册布局
-    private func generateSharedlbumsLayout() -> NSCollectionLayoutSection {
+    // Shared Albums Layout
+    private func generateSharedAlbumsLayout() -> NSCollectionLayoutSection {
         // Item
         let itemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .fractionalWidth(1.0))
         let item = NSCollectionLayoutItem(layoutSize: itemSize)
