@@ -109,9 +109,10 @@ extension SSAnalysisOverviewViewController {
 extension SSAnalysisOverviewViewController: SSAnalysisSummaryCardViewDelegate {
     func analysisSummaryCardViewController(_ controller: SSAnalysisSummaryCardViewController, didSelect item: SSAnalysisSummaryData) {
         let energyType = item.energyType
-        printLog(energyType.displayName)
+        showSwiftMessageWithInfo(energyType.displayName)
     }
 
     func analysisSummaryCardViewController(_ controller: SSAnalysisSummaryCardViewController, didTapNoMeter item: SSAnalysisSummaryData) {
+        showSwiftMessageWithInfo(item.energyType.displayName)
     }
 }

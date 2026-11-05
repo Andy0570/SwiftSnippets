@@ -11,17 +11,20 @@ import SafariServices
 /// iOS Tutorial: Collection View and Diffable Data Source
 /// Reference: <https://www.raywenderlich.com/8241072-ios-tutorial-collection-view-and-diffable-data-source>
 final class RTVideoViewController: UICollectionViewController {
+    
     // MARK: - Properties
+    
     private lazy var dataSource = makeDataSource()
 
     private var sections = RTSection.allSections
 
-    typealias DataSource = UICollectionViewDiffableDataSource<RTSection, RTVideo>
-    typealias Snapshot = NSDiffableDataSourceSnapshot<RTSection, RTVideo>
+    private typealias DataSource = UICollectionViewDiffableDataSource<RTSection, RTVideo>
+    private typealias Snapshot = NSDiffableDataSourceSnapshot<RTSection, RTVideo>
 
     private var searchController = UISearchController(searchResultsController: nil)
 
     // MARK: - Life Cycles
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .white
@@ -31,9 +34,11 @@ final class RTVideoViewController: UICollectionViewController {
         applySnapshot(animatingDifferences: false)
     }
 
+    // MARK: - Private
+    
     private func makeDataSource() -> DataSource {
         // Cell
-        let dataSource = DataSource(collectionView: collectionView, cellProvider: {collectionView, indexPath, video -> UICollectionViewCell? in
+        let dataSource = DataSource(collectionView: collectionView, cellProvider: { collectionView, indexPath, video -> UICollectionViewCell? in
             let cell = collectionView.dequeueReusableCell(withReuseIdentifier: "RTVideoCollectionViewCell", for: indexPath) as? RTVideoCollectionViewCell
             cell?.video = video
             return cell
@@ -64,6 +69,7 @@ final class RTVideoViewController: UICollectionViewController {
 }
 
 // MARK: - UICollectionViewDelegate
+
 extension RTVideoViewController {
     override func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         guard let video = dataSource.itemIdentifier(for: indexPath) else {
@@ -81,7 +87,8 @@ extension RTVideoViewController {
     }
 }
 
-// MARK: - UISearchResultsUpdating Delegate
+// MARK: - UISearchResultsUpdating
+
 extension RTVideoViewController: UISearchResultsUpdating {
     func updateSearchResults(for searchController: UISearchController) {
         sections = filteredSections(for: searchController.searchBar.text)
@@ -117,6 +124,7 @@ extension RTVideoViewController: UISearchResultsUpdating {
 }
 
 // MARK: - Layout Handling
+
 extension RTVideoViewController {
     private func configureLayout() {
         collectionView.register(
@@ -169,7 +177,8 @@ extension RTVideoViewController {
     }
 }
 
-// MARK: - SFSafariViewControllerDelegate Implementation
+// MARK: - SFSafariViewControllerDelegate
+
 extension RTVideoViewController: SFSafariViewControllerDelegate {
     func safariViewControllerDidFinish(_ controller: SFSafariViewController) {
         controller.dismiss(animated: true, completion: nil)

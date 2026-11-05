@@ -41,7 +41,7 @@ final class BaseStylizedCollectionViewController: UIViewController {
     override func loadView() {
         super.loadView()
 
-        view.backgroundColor = UIColor.white
+        view.backgroundColor = .systemBackground
 
         // collectionView
         collectionView = UICollectionView(frame: view.bounds, collectionViewLayout: makeCollectionViewLayout())

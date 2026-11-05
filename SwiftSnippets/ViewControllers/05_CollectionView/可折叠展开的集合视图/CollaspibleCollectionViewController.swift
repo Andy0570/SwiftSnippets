@@ -14,9 +14,6 @@ private struct Item: Hashable {
     let subItems: [Item]
 }
 
-// 类型别名，建议把任何可区别的数据源类型化，以保证可读性。
-private typealias DataSource = UICollectionViewDiffableDataSource<Int, Item>
-
 /// 可折叠展开的集合视图
 /// Reference: <https://www.swiftjectivec.com/collapsable-collectionview/>
 final class CollaspibleCollectionViewController: UIViewController {
@@ -27,6 +24,9 @@ final class CollaspibleCollectionViewController: UIViewController {
                                                             Item(title: "C#", subItems: [])])
         ]
     }()
+    
+    // 类型别名，建议把任何可区别的数据源类型化，以保证可读性。
+    private typealias DataSource = UICollectionViewDiffableDataSource<Int, Item>
 
     private lazy var dataSource: DataSource = makeDataSource()
 

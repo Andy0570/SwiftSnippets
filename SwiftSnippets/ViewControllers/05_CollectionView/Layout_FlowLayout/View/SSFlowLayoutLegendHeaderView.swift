@@ -23,7 +23,6 @@ final class SSFlowLayoutLegendHeaderView: UICollectionReusableView {
         titleLabel.textColor = UIColor(hex: 0x666A76)
         titleLabel.textAlignment = .natural
         titleLabel.numberOfLines = 1
-
         addSubview(titleLabel)
         titleLabel.snp.makeConstraints { make in
             make.top.leading.trailing.equalToSuperview()

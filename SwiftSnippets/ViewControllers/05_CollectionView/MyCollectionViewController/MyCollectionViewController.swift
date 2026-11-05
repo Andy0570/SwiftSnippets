@@ -5,22 +5,18 @@
 //  Created by Qilin Hu on 2022/2/22.
 //
 
-/**
- ### 使用 UICollectionView.CellRegistration 配置集合视图 Cell
- 
- <https://www.donnywals.com/configure-collection-view-cells-with-uicollectionview-cellregistration/>
- */
-
 import UIKit
 import SwifterSwift
 
+/// 使用 UICollectionView.CellRegistration 配置集合视图 Cell
+/// Reference: <https://www.donnywals.com/configure-collection-view-cells-with-uicollectionview-cellregistration/>
 class MyCollectionViewController: UIViewController {
     // 弱引用的隐式解包可选类型变量
     weak var collection: UICollectionView!
 
     // 在视图控制器中定义一个实例属性
     // 使用 UICollectionView.CellRegistration 配置集合视图
-    let simpleConfig = UICollectionView.CellRegistration<MyCollectionViewCell, String> { cell, _, model in
+    let simpleConfig = UICollectionView.CellRegistration<MyCollectionViewCell, String> { cell, indexPath, model in
         cell.label.text = model
     }
 

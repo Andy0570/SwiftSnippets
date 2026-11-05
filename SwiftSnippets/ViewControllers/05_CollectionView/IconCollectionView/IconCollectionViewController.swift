@@ -79,7 +79,7 @@ class IconCollectionViewController: UIViewController {
             layout.minimumInteritemSpacing = 10
         }
 
-        // 注册重用 cell for nib
+        // 注册重用 cell
         collectionView.register(IconCollectionViewCell.nib, forCellWithReuseIdentifier: IconCollectionViewCell.identifier)
 
         // 连接集合视图与数据源

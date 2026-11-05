@@ -99,7 +99,7 @@ extension SSAnalysisSummaryCardViewController {
     }
 
     private func makeDataSource() -> DataSource {
-        let dataSource = DataSource(collectionView: self.collectionView) { collectionView, indexPath, item in
+        let dataSource = DataSource(collectionView: self.collectionView) { [weak self] collectionView, indexPath, item in
             guard let cell = collectionView.dequeueReusableCell(withReuseIdentifier: SSAnalysisSummaryCardViewCell.reuseIdentifier, for: indexPath) as? SSAnalysisSummaryCardViewCell else {
                 fatalError("Unable to dequeue 'SSAnalysisSummaryCardViewCell'")
             }

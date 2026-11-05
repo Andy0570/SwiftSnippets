@@ -54,7 +54,7 @@ extension SSFlowLayoutCollectionViewController {
         // topTitleLabel
         topTitleLabel = UILabel(frame: .zero)
         topTitleLabel.font = .systemFont(ofSize: 17, weight: .semibold)
-        topTitleLabel.textColor = UIColor.white
+        topTitleLabel.textColor = .white
         topTitleLabel.textAlignment = .natural
         topTitleLabel.text = "系统默认流式布局，Cell 两端分散对齐："
         view.addSubview(topTitleLabel)
@@ -67,7 +67,7 @@ extension SSFlowLayoutCollectionViewController {
         // topCollectionView，使用系统默认流式布局
         let systemFlowLayout = makeSystemFlowLayout()
         topCollectionView = UICollectionView(frame: .zero, collectionViewLayout: systemFlowLayout)
-        topCollectionView.backgroundColor = UIColor.clear
+        topCollectionView.backgroundColor = .clear
         topCollectionView.showsHorizontalScrollIndicator = false
         topCollectionView.showsVerticalScrollIndicator = false
         topCollectionView.alwaysBounceVertical = false
@@ -97,7 +97,7 @@ extension SSFlowLayoutCollectionViewController {
         // bottomTitleLabel
         bottomTitleLabel = UILabel(frame: .zero)
         bottomTitleLabel.font = .systemFont(ofSize: 17, weight: .semibold)
-        bottomTitleLabel.textColor = UIColor.white
+        bottomTitleLabel.textColor = .white
         bottomTitleLabel.textAlignment = .natural
         bottomTitleLabel.text = "自定义流式布局，Cell 均匀对齐："
         view.addSubview(bottomTitleLabel)
@@ -111,7 +111,7 @@ extension SSFlowLayoutCollectionViewController {
         segmentControl = UISegmentedControl(frame: .zero)
         segmentControl.contentHorizontalAlignment = .fill
         segmentControl.apportionsSegmentWidthsByContent = false
-        segmentControl.tintColor = UIColor.clear
+        segmentControl.tintColor = .clear
         segmentControl.selectedSegmentTintColor = UIColor(hex: 0x828691, transparency: 0.24)
         segmentControl.backgroundColor = UIColor.clear
         segmentControl.setDividerImage(UIImage(), forLeftSegmentState: .normal, rightSegmentState: .normal, barMetrics: .default)
