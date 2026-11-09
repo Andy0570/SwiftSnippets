@@ -24,11 +24,11 @@ final class BaseStylizedCollectionViewController: UIViewController {
     ]
 
     // MARK: - Type Aliases
-    private typealias DataSource = UICollectionViewDiffableDataSource<SectionType, Icon>
-    private typealias Snapshot = NSDiffableDataSourceSnapshot<SectionType, Icon>
+    private typealias DataSource = UICollectionViewDiffableDataSource<Section, Icon>
+    private typealias Snapshot = NSDiffableDataSourceSnapshot<Section, Icon>
 
     // 使用 Enum 枚举类型定义 Section
-    private enum SectionType {
+    private enum Section {
         case all
     }
 
@@ -74,15 +74,15 @@ final class BaseStylizedCollectionViewController: UIViewController {
 
     // 每行显式两个 Cell
     private func makeCollectionViewLayout() -> UICollectionViewCompositionalLayout {
-        let itemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .absolute(162))
+        let itemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .fractionalHeight(1.0))
         let item = NSCollectionLayoutItem(layoutSize: itemSize)
 
         let groupSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .absolute(162))
         let group = NSCollectionLayoutGroup.horizontal(layoutSize: groupSize, subitem: item, count: 2)
-        group.interItemSpacing = .fixed(16)
+        group.interItemSpacing = .fixed(8)
 
         let section = NSCollectionLayoutSection(group: group)
-        section.interGroupSpacing = 16
+        section.interGroupSpacing = 8.0
         section.contentInsets = NSDirectionalEdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16)
 
         return UICollectionViewCompositionalLayout(section: section)

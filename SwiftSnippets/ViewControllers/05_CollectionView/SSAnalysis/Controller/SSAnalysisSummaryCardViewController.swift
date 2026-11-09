@@ -79,16 +79,17 @@ extension SSAnalysisSummaryCardViewController {
         // Cell 自适应宽度，固定高度 97
         let itemSize = NSCollectionLayoutSize(
             widthDimension: .estimated(122),
-            heightDimension: .absolute(97)
+            heightDimension: .fractionalHeight(1.0) // *高度与它的父容器高度相同，即固定高度 97pt
         )
         let item = NSCollectionLayoutItem(layoutSize: itemSize)
 
         let groupSize = NSCollectionLayoutSize(
-            widthDimension: .estimated(122),
-            heightDimension: .absolute(97)
+            widthDimension: .estimated(122), // 因为每个 group 包含一个 item，所以它的宽度自适应
+            heightDimension: .absolute(97) // *固定高度 97pt
         )
         let group = NSCollectionLayoutGroup.horizontal(layoutSize: groupSize, subitems: [item])
-
+        // group.interItemSpacing = .fixed(12) // 因为每个 group 包含一个 item，这里设置 item 间距不起作用
+        
         let section = NSCollectionLayoutSection(group: group)
         section.interGroupSpacing = 12
 
