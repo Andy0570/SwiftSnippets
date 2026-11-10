@@ -264,15 +264,21 @@
       },
       {
         "imageName": "image",
-        "title": "CollectionView 流式布局",
+        "title": "🌊 CollectionView 流式布局",
         "description": "Advances in CollectionView",
         "className": "SSFlowLayoutCollectionViewController"
       },
       {
         "imageName": "image",
-        "title": "Pinterest 瀑布流布局",
+        "title": "🌊 Pinterest 瀑布流布局",
         "description": "",
         "className": "PhotoStreamViewController"
+      },
+      {
+        "imageName": "image",
+        "title": "🌊 自定义旋转布局",
+        "description": "",
+        "className": "SSCircularCollectionViewController"
       },
       {
         "imageName": "image",

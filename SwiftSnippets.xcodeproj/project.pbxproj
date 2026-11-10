@@ -41,6 +41,9 @@
 			exceptions = (
 				220659E42CF028CB002B4E72 /* Exceptions for "SwiftSnippets" folder in "SwiftSnippets" target */,
 			);
+			explicitFolders = (
+				ViewControllers/05_CollectionView/Layout_SSCircularCollectionView/SSCircular,
+			);
 			path = SwiftSnippets;
 			sourceTree = "<group>";
 		};
