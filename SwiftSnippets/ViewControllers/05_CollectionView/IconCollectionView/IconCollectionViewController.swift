@@ -32,15 +32,15 @@ class IconCollectionViewController: UIViewController {
         Icon(name: "ic_smoking_pipe", price: 6.99, isFeatured: false),
         Icon(name: "ic_vespa", price: 9.99, isFeatured: false)
     ]
-
-    // MARK: - Type Aliases
-    private typealias DataSource = UICollectionViewDiffableDataSource<SectionType, Icon>
-    private typealias Snapshot = NSDiffableDataSourceSnapshot<SectionType, Icon>
-
+    
     // 使用 Enum 枚举类型定义 Section
     private enum SectionType {
         case all
     }
+
+    // MARK: - Type Aliases
+    private typealias DataSource = UICollectionViewDiffableDataSource<SectionType, Icon>
+    private typealias Snapshot = NSDiffableDataSourceSnapshot<SectionType, Icon>
 
     // 使用 lazy 修饰该变量，只有实例初始化完成之后，才能检索该变量
     private lazy var dataSource = makeDataSource()

@@ -36,6 +36,7 @@ final class SSButtonDemoViewController: UIViewController {
     private let button16VC = SSButton16ViewController()
     private let button17VC = SSButton17ViewController()
     private let button18VC = SSButton18ViewController()
+    private let button19VC = SSButton19ViewController()
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -61,7 +62,8 @@ extension SSButtonDemoViewController {
         let rows = [
             button1VC, button2VC, button3VC, button4VC, button5VC, button6VC,
             button7VC, button8VC, button9VC, button10VC, button11VC, button12VC,
-            button13VC, button14VC, button15VC, button16VC, button17VC, button18VC
+            button13VC, button14VC, button15VC, button16VC, button17VC, button18VC,
+            button19VC
         ]
         stackView.addRows(controllers: rows)
 

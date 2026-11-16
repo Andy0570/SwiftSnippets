@@ -5,7 +5,6 @@
 //  Created by huqilin on 2025/12/17.
 //
 
-import UIKit
 import SnapKit
 
 /// 7.自定义圆角半径（iOS15）
@@ -70,7 +69,7 @@ extension SSButton7ViewController {
 extension SSButton7ViewController: FoxScrollStackContainableController {
     // 固定高度
     func scrollStackRowSizeForAxis(_ axis: NSLayoutConstraint.Axis, row: FoxScrollStackRow, in stackView: FoxScrollStack) -> FoxScrollStack.ControllerSize? {
-        return .fixed(80)
+        return .fixed(90)
     }
 
     func reloadContentFormStackView(stackView: FoxScrollStack, row: FoxScrollStackRow, animated: Bool) {

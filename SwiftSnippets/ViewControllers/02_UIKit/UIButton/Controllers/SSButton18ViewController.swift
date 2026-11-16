@@ -34,7 +34,7 @@ final class SSButton18ViewController: UIViewController {
         // batterySnButton1，旧语法
         batterySnButton1.titleLabel?.textColor = UIColor(hex: "#666A76")
         batterySnButton1.titleLabel?.font = .systemFont(ofSize: 15)
-        batterySnButton1.setTitle("batterySn", for: .normal)
+        batterySnButton1.setTitle("SN123456", for: .normal)
         let batteryImage = UIImage(named: "bluetooth_line")?.withTintColor(UIColor(hex: "#666A76"))
         batterySnButton1.setImage(batteryImage, for: .normal)
         batterySnButton1.addTarget(self, action: #selector(snButton1DidTapped(_:)), for: .touchUpInside)
@@ -52,7 +52,7 @@ final class SSButton18ViewController: UIViewController {
         config.buttonSize = .medium
 
         // 配置按钮标题样式
-        config.title = "SN1234567890"
+        config.title = "SN123456"
         config.baseForegroundColor = UIColor(hex: "#666A76")
         config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer({ incoming in
             var outgoing = incoming

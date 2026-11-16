@@ -5,7 +5,6 @@
 //  Created by huqilin on 2025/12/17.
 //
 
-import UIKit
 import SnapKit
 
 /// 移出黑名单，旧方法创建的 outlien 样式按钮，没有点击特效
@@ -17,13 +16,13 @@ final class SSButton2ViewController: UIViewController {
         let button = UIButton(type: .custom)
         button.translatesAutoresizingMaskIntoConstraints = false
         button.contentEdgeInsets = UIEdgeInsets(top: 4.0, left: 4.0, bottom: 4.0, right: 4.0)
-        button.setTitle("移出黑名单", for: .normal)
+        button.setTitle("旧语法", for: .normal)
         button.setTitleColor(UIColor(hexString: "#53CAC3"), for: .normal)
         button.titleLabel?.font = UIFont.systemFont(ofSize: 13, weight: .regular)
-        button.layer.cornerRadius = 2.0
-        button.layer.masksToBounds = true
         button.layer.borderColor = UIColor(hexString: "#53CAC3")?.cgColor
         button.layer.borderWidth = 1.0
+        button.layer.cornerRadius = 2.0
+        button.layer.masksToBounds = true
         return button
     }()
     

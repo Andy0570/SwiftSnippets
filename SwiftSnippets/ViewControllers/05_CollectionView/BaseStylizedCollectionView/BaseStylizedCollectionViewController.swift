@@ -22,16 +22,16 @@ final class BaseStylizedCollectionViewController: UIViewController {
         Icon(name: "sky", price: 0.99, isFeatured: false),
         Icon(name: "toxic", price: 2.99, isFeatured: false)
     ]
-
-    // MARK: - Type Aliases
-    private typealias DataSource = UICollectionViewDiffableDataSource<Section, Icon>
-    private typealias Snapshot = NSDiffableDataSourceSnapshot<Section, Icon>
-
+    
     // 使用 Enum 枚举类型定义 Section
     private enum Section {
         case all
     }
 
+    // MARK: - Type Aliases
+    private typealias DataSource = UICollectionViewDiffableDataSource<Section, Icon>
+    private typealias Snapshot = NSDiffableDataSourceSnapshot<Section, Icon>
+    
     private var collectionView: UICollectionView!
 
     // 使用 lazy 修饰该变量，只有实例初始化完成之后，才能检索该变量
@@ -44,7 +44,7 @@ final class BaseStylizedCollectionViewController: UIViewController {
         view.backgroundColor = .systemBackground
 
         // collectionView
-        collectionView = UICollectionView(frame: view.bounds, collectionViewLayout: makeCollectionViewLayout())
+        collectionView = UICollectionView(frame: view.bounds, collectionViewLayout: makeCompositionalLayout())
         collectionView.translatesAutoresizingMaskIntoConstraints = false
         collectionView.autoresizingMask = [.flexibleHeight, .flexibleWidth]
         collectionView.backgroundColor = .systemGroupedBackground
@@ -72,8 +72,8 @@ final class BaseStylizedCollectionViewController: UIViewController {
         updateSnapshot()
     }
 
-    // 每行显式两个 Cell
-    private func makeCollectionViewLayout() -> UICollectionViewCompositionalLayout {
+    // 组合式布局，每行显式两个 Cell
+    private func makeCompositionalLayout() -> UICollectionViewCompositionalLayout {
         let itemSize = NSCollectionLayoutSize(widthDimension: .fractionalWidth(1.0), heightDimension: .fractionalHeight(1.0))
         let item = NSCollectionLayoutItem(layoutSize: itemSize)
 

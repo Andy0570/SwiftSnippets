@@ -45,9 +45,18 @@ extension RWAlbumsViewController {
         collectionView.autoresizingMask = [.flexibleHeight, .flexibleWidth]
         collectionView.backgroundColor = .systemBackground
         collectionView.delegate = self
-        collectionView.register(RWAlbumItemCell.self, forCellWithReuseIdentifier: RWAlbumItemCell.reuseIdentifer)
-        collectionView.register(RWFeaturedAlbumItemCell.self, forCellWithReuseIdentifier: RWFeaturedAlbumItemCell.reuseIdentifer)
-        collectionView.register(RWSharedAlbumItemCell.self, forCellWithReuseIdentifier: RWSharedAlbumItemCell.reuseIdentifer)
+        collectionView.register(
+            RWAlbumItemCell.self,
+            forCellWithReuseIdentifier: RWAlbumItemCell.reuseIdentifer
+        )
+        collectionView.register(
+            RWFeaturedAlbumItemCell.self,
+            forCellWithReuseIdentifier: RWFeaturedAlbumItemCell.reuseIdentifer
+        )
+        collectionView.register(
+            RWSharedAlbumItemCell.self,
+            forCellWithReuseIdentifier: RWSharedAlbumItemCell.reuseIdentifer
+        )
         collectionView.register(
             RWHeaderView.self,
             forSupplementaryViewOfKind: RWAlbumsViewController.sectionHeaderElementKind,

@@ -10,9 +10,14 @@ import SnapKit
 
 /// SeeAlso: <https://www.advancedswift.com/uicollectionviewcell-rounded-corners-and-shadow-swift/>
 final class BaseStylizedCollectionViewCell: UICollectionViewCell {
+    
+    // MARK: - Controls
+    
     private var imageView: UIImageView!
     private var titleLabel: UILabel!
 
+    // MARK: - Initialize
+    
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupView()
@@ -22,7 +27,29 @@ final class BaseStylizedCollectionViewCell: UICollectionViewCell {
     required init?(coder: NSCoder) {
         fatalError("init(coder) isn not available")
     }
+    
+    override func layoutSubviews() {
+        super.layoutSubviews()
 
+        // 显式设置 layer.shadowPath 属性，可以提高阴影滚动性能
+        // Improve scrolling performance with an explicit shadowPath
+        layer.shadowPath = UIBezierPath(
+            roundedRect: bounds,
+            cornerRadius: 5.0
+        ).cgPath
+    }
+    
+    // MARK: - Public
+
+    func configure(with title: String, imageName: String) {
+        imageView.image = UIImage(named: imageName)
+        titleLabel.text = title
+    }
+}
+
+// MARK: - Private
+
+extension BaseStylizedCollectionViewCell {
     private func setupView() {
         contentView.backgroundColor = UIColor.white
 
@@ -63,21 +90,5 @@ final class BaseStylizedCollectionViewCell: UICollectionViewCell {
             make.bottom.equalToSuperview()
             make.height.equalTo(20)
         }
-    }
-
-    override func layoutSubviews() {
-        super.layoutSubviews()
-
-        // 显式设置 layer.shadowPath 属性，可以提高阴影滚动性能
-        // Improve scrolling performance with an explicit shadowPath
-        layer.shadowPath = UIBezierPath(
-            roundedRect: bounds,
-            cornerRadius: 5.0
-        ).cgPath
-    }
-
-    func configure(with title: String, imageName: String) {
-        imageView.image = UIImage(named: imageName)
-        titleLabel.text = title
     }
 }

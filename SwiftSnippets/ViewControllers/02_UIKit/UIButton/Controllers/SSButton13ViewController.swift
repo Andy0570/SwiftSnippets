@@ -13,7 +13,7 @@ final class SSButton13ViewController: UIViewController {
     private var horizontalStackView: UIStackView!
 
     // 使用自定义图片创建 “Detail >” 按钮
-    // FIXME: 存在的问题，如何调整图片尺寸？换自带 padding 的图片资源，或者image用 > 代替
+    // !!!: 存在的问题，如何调整图片尺寸？换自带 padding 的图片资源，或者image用 > 代替
     private lazy var detailsButton: UIButton = {
         var config = UIButton.Configuration.plain()
         config.buttonSize = .medium

@@ -11,15 +11,14 @@ import SafariServices
 /// iOS Tutorial: Collection View and Diffable Data Source
 /// Reference: <https://www.raywenderlich.com/8241072-ios-tutorial-collection-view-and-diffable-data-source>
 final class RTVideoViewController: UICollectionViewController {
+    private typealias DataSource = UICollectionViewDiffableDataSource<RTSection, RTVideo>
+    private typealias Snapshot = NSDiffableDataSourceSnapshot<RTSection, RTVideo>
     
     // MARK: - Properties
     
     private lazy var dataSource = makeDataSource()
 
     private var sections = RTSection.allSections
-
-    private typealias DataSource = UICollectionViewDiffableDataSource<RTSection, RTVideo>
-    private typealias Snapshot = NSDiffableDataSourceSnapshot<RTSection, RTVideo>
 
     private var searchController = UISearchController(searchResultsController: nil)
 
