@@ -9,6 +9,8 @@ import UIKit
 import SafariServices
 
 /// iOS Tutorial: Collection View and Diffable Data Source
+///
+/// Requirements: iOS 13.0
 /// Reference: <https://www.raywenderlich.com/8241072-ios-tutorial-collection-view-and-diffable-data-source>
 final class RTVideoViewController: UICollectionViewController {
     private typealias DataSource = UICollectionViewDiffableDataSource<RTSection, RTVideo>
@@ -94,7 +96,7 @@ extension RTVideoViewController: UISearchResultsUpdating {
         applySnapshot()
     }
 
-    func filteredSections(for queryOrNil: String?) -> [RTSection] {
+    private func filteredSections(for queryOrNil: String?) -> [RTSection] {
         let sections = RTSection.allSections
 
         guard let query = queryOrNil, !query.isEmpty else {

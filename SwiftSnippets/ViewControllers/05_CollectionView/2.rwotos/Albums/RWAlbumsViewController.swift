@@ -8,8 +8,9 @@
 import UIKit
 
 /// Modern Collection Views with Compositional Layouts
+///
+/// Requirements: iOS 13.0
 /// Reference: <https://www.raywenderlich.com/5436806-modern-collection-views-with-compositional-layouts>
-/// Requirements: iOS 13
 class RWAlbumsViewController: UIViewController {
     static let sectionHeaderElementKind = "rwotos-section-header-element-kind"
 

@@ -125,6 +125,9 @@ private extension NSObject {
             }
             let albumsVC = RWAlbumsViewController(withAlbumsFromDirectory: bundleURL)
             return albumsVC
+        } else if viewControllerName == "PetExplorerViewController" {
+            let petExploreVC = PetExplorerViewController(collectionViewLayout: UICollectionViewLayout())
+            return petExploreVC
         } else if viewControllerName == "BaseMagazineLayoutVC" {
             let header1 = HeaderHeadline2VM(title: "Introduction")
             let header2 = HeaderHeadline2VM(title: "Places to see")

@@ -8,7 +8,8 @@
 import UIKit
 
 /// UICollectionView 使用指南
-/// 
+/// !!!: API 密钥失效了，暂时不可运行。
+///
 /// 参考：
 /// * <https://www.kodeco.com/18895088-uicollectionview-tutorial-getting-started>
 /// * <https://www.kodeco.com/21959913-uicollectionview-tutorial-headers-selection-and-reordering>
@@ -107,7 +108,7 @@ final class FlickrPhotosViewController: UIViewController {
 
         // searchTextField
         self.searchTextField = UITextField(frame: .zero)
-        self.searchTextField.placeholder = "Search    "
+        self.searchTextField.placeholder = "搜索    "
         self.searchTextField.delegate = self
         // navigationItem.titleView?.addSubview(self.searchTextField)
         navigationItem.titleView = self.searchTextField
@@ -231,7 +232,7 @@ extension FlickrPhotosViewController: UITextFieldDelegate {
             return true
         }
 
-        let activityIndicator = UIActivityIndicatorView(style: .gray)
+        let activityIndicator = UIActivityIndicatorView(style: .medium)
         textField.addSubview(activityIndicator)
         activityIndicator.frame = textField.bounds
         activityIndicator.startAnimating()
