@@ -15,6 +15,8 @@ private struct Item: Hashable {
 }
 
 /// 可折叠展开的集合视图
+///
+/// Requirements: iOS 14.0
 /// Reference: <https://www.swiftjectivec.com/collapsable-collectionview/>
 final class CollaspibleCollectionViewController: UIViewController {
     private let data: [Item] = {

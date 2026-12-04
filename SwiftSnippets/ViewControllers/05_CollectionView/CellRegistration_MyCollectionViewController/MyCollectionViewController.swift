@@ -9,6 +9,8 @@ import UIKit
 import SwifterSwift
 
 /// 使用 UICollectionView.CellRegistration 配置集合视图 Cell
+///
+/// Requirements: iOS 14.0
 /// Reference: <https://www.donnywals.com/configure-collection-view-cells-with-uicollectionview-cellregistration/>
 class MyCollectionViewController: UIViewController {
     // 弱引用的隐式解包可选类型变量
