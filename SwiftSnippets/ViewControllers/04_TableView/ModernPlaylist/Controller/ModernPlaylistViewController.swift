@@ -53,15 +53,23 @@ final class ModernPlaylistViewController: UIViewController {
     }
     
     // MARK: - UI Setup
+    // 自定义导航栏按钮
+    private func setupNavigation() {
+        let demoAction = UIAction(title: "Height", image: UIImage(systemName: "dog.circle")) { [weak self] _ in
+            self?.presentHeightDemos()
+        }
+        let addAction = UIAction(title: "Add", image: UIImage(systemName: "plus.circle")) { [weak self] _ in
+            self?.addSongButtonTapped()
+        }
+        let menu = UIMenu(children: [demoAction, addAction])
+        let menuItem = UIBarButtonItem(image: UIImage(systemName: "ellipsis"), menu: menu)
+        navigationItem.rightBarButtonItems = [menuItem, editButtonItem]
+    }
+    
     private func setupUI() {
         title = "Modern Playlist"
         view.backgroundColor = .systemBackground
-        
-        // 自定义导航栏按钮
-        let demosButton = UIBarButtonItem(title: "Height", style: .plain, target: self, action: #selector(presentHeightDemos))
-        let addSongButton = UIBarButtonItem(barButtonSystemItem: .add, target: self, action: #selector(addSongButtonTapped))
-        navigationItem.rightBarButtonItems = [editButtonItem, addSongButton, demosButton]
-        
+        setupNavigation()
         // 在标题处加入高度模式切换 Segmented Control
         navigationItem.titleView = heightModeControl
         
