@@ -8,6 +8,7 @@
 import UIKit
 import SnapKit
 
+// 定义代理协议
 protocol PetDetailViewControllerDelegate: AnyObject {
     func petDetailViewController(_ petDetailViewController: PetDetailViewController, didAdoptPet pet: Pet)
 }
@@ -94,6 +95,7 @@ final class PetDetailViewController: UIViewController {
     
     // MARK: - Actions
     @objc private func didTapAdoptButton(_ sender: UIButton) {
+        // 状态变化时通知代理
         delegate?.petDetailViewController(self, didAdoptPet: pet)
         navigationController?.popViewController(animated: true)
     }

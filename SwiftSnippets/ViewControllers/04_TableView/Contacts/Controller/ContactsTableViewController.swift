@@ -7,8 +7,7 @@
 
 import UIKit
 
-
-class ContactsTableViewController: UITableViewController {
+final class ContactsTableViewController: UITableViewController {
     private enum Section: Int, CaseIterable {
         case friendsContacts
         case allContacts
@@ -16,10 +15,12 @@ class ContactsTableViewController: UITableViewController {
 
     private var friendsContacts: [Contact] = Contact.friendsContacts
     private var allContacts: [Contact] = Contact.allContacts
-    private var searchController = UISearchController(searchResultsController: nil)
+    
     private typealias DataSource = UITableViewDiffableDataSource<Section, Contact>
-    private lazy var dataSource = makeDataSource()
     private typealias Snapshot = NSDiffableDataSourceSnapshot<Section, Contact>
+    
+    private var searchController = UISearchController(searchResultsController: nil)
+    private lazy var dataSource = makeDataSource()
 
     init() {
         super.init(style: .grouped)
@@ -53,10 +54,17 @@ class ContactsTableViewController: UITableViewController {
     }
 
     private func applySnapshot(animatingDifferences: Bool = true) {
+        // 1.创建一个空的 snapshot
         var snapshot = Snapshot()
+        
+        // 2.添加所有分区
         snapshot.appendSections(Section.allCases)
+        
+        // 3.在指定分区中添加联系人
         snapshot.appendItems(friendsContacts, toSection: .friendsContacts)
         snapshot.appendItems(allContacts, toSection: .allContacts)
+        
+        // 4.将 snapshot 应用到 dataSource
         dataSource.apply(snapshot, animatingDifferences: animatingDifferences)
     }
 }

@@ -20,7 +20,7 @@ class HomeNavigationController: UINavigationController {
     }
 
     func initialize() {
-        // 始终显示大导航栏标题
+        // 始终显示大导航栏标题 = false
         navigationBar.prefersLargeTitles = false
         navigationItem.largeTitleDisplayMode = .never
 

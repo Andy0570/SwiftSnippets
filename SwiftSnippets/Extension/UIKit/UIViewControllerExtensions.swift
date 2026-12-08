@@ -10,46 +10,46 @@ import SwiftMessages
 // MARK: - SwiftMessages Extensions
 // 参考: <https://github.com/SwiftKickMobile/SwiftMessages>
 extension UIViewController {
-    func showSwiftMessageWithSuccess(_ title: String) {
+    func showSwiftMessageWithSuccess(_ title: String, body: String = "") {
         let successView = MessageView.viewFromNib(layout: .cardView)
         successView.configureTheme(.success)
         successView.configureDropShadow()
-        successView.configureContent(title: title, body: "")
+        successView.configureContent(title: title, body: body)
         successView.button?.isHidden = true
-        successView.bodyLabel?.isHidden = true
+        successView.bodyLabel?.isHidden = body.isEmpty
         var successConfig = SwiftMessages.defaultConfig
         successConfig.presentationStyle = .top
         SwiftMessages.show(config: successConfig, view: successView)
     }
 
-    func showSwiftMessageWithError(_ title: String) {
+    func showSwiftMessageWithError(_ title: String, body: String = "") {
         let errorView = MessageView.viewFromNib(layout: .cardView)
-        errorView.configureContent(title: title, body: "")
+        errorView.configureContent(title: title, body: body)
         errorView.configureTheme(.error)
         errorView.button?.isHidden = true
-        errorView.bodyLabel?.isHidden = true
+        errorView.bodyLabel?.isHidden =  body.isEmpty
         var infoConfig = SwiftMessages.defaultConfig
         infoConfig.presentationStyle = .top
         SwiftMessages.show(config: infoConfig, view: errorView)
     }
 
-    func showSwiftMessageWithWarning(_ title: String) {
+    func showSwiftMessageWithWarning(_ title: String, body: String = "") {
         let infoView = MessageView.viewFromNib(layout: .cardView)
-        infoView.configureContent(title: title, body: "")
+        infoView.configureContent(title: title, body: body)
         infoView.configureTheme(.warning)
         infoView.button?.isHidden = true
-        infoView.bodyLabel?.isHidden = true
+        infoView.bodyLabel?.isHidden =  body.isEmpty
         var infoConfig = SwiftMessages.defaultConfig
         infoConfig.presentationStyle = .top
         SwiftMessages.show(config: infoConfig, view: infoView)
     }
 
-    func showSwiftMessageWithInfo(_ title: String) {
+    func showSwiftMessageWithInfo(_ title: String, body: String = "") {
         let infoView = MessageView.viewFromNib(layout: .cardView)
-        infoView.configureContent(title: title, body: "")
+        infoView.configureContent(title: title, body: body)
         infoView.configureTheme(.info)
         infoView.button?.isHidden = true
-        infoView.bodyLabel?.isHidden = true
+        infoView.bodyLabel?.isHidden =  body.isEmpty
         var infoConfig = SwiftMessages.defaultConfig
         infoConfig.presentationStyle = .bottom
         SwiftMessages.show(config: infoConfig, view: infoView)
